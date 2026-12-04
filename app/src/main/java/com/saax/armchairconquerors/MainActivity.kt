@@ -1,5 +1,6 @@
 package com.saax.armchairconquerors
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -23,28 +24,28 @@ class MainActivity : ComponentActivity() {
 
         val clickForSouls: Button = findViewById(R.id.makesouls_button)
 
+        val upgradeactvity: Button = findViewById(R.id.upgrades_button)
+
         val totalSouls: TextView = findViewById(R.id.totalsouls_number)
 
-        var souls = 0.toDouble()
-
-        val clickBase = 2
-
-        //val clickMulti = .10
-
+        val clickBase = 1
 
         // Below code updates the total souls value on the screen.
         clickForSouls.setOnClickListener {
 
-            souls += clickBase
+            GameMan.gamestate.souls += GameMan.gamestate.soulsClickPower
 
-            totalSouls.text = souls.toString()
+            totalSouls.text = GameMan.gamestate.souls.toString()
 
         }
 
+        upgradeactvity.setOnClickListener {
 
+            val intent = Intent(this, UpgradeActivity::class.java)
 
+            startActivity(intent)
 
-
+        }
 
     }
 }
