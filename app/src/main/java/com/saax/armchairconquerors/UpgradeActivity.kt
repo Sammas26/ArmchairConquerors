@@ -33,12 +33,7 @@ class UpgradeActivity : AppCompatActivity() {
 
                 upgradeLevelText.text = "Level ${GameMan.gamestate.soulsClickLevel}"
             }
-
-
-
-
         }
-
-
     }
 }
+
