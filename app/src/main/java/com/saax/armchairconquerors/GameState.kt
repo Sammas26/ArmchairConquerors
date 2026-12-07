@@ -10,7 +10,4 @@ data class GameState(
     var soulsClickPower: Int = 1,
     var soulsClickLevel: Int = 1,
     var soulsClickCost: Int = 25
-
-
-
 )
