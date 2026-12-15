@@ -1,4 +1,4 @@
-package com.saax.armchairconquerors
+package com.saax.armchairconquerors.data
 
 object GameMan {
     val gamestate = GameState()
