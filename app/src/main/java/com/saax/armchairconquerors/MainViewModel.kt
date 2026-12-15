@@ -63,7 +63,11 @@ class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
         }
     }
 
-    fun OverSoul() {
-
+    fun upgradeShakePower() {
+        if (game.souls >- game.soulsShakeCost) {
+            game.souls -= game.soulsShakeCost
+            game.soulsShakePower++
+            game.soulsShakeLevel++
+        }
     }
 }
