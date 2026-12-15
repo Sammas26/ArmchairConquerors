@@ -19,9 +19,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var sensorManager: SensorManager
     private var accelerometer: Sensor? = null
 
-    private val skakeThreshold = 15
-
-
+    private val skakeThreshold = 15f
 
     private val mainViewModel: MainViewModel by viewModels()
 
@@ -116,14 +114,19 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
     override fun onResume() {
         super.onResume()
+
+        sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_GAME)
         updateUI()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        sensorManager.unregisterListener(this)
     }
 
     private fun updateUI() {
         binding.totalsoulsNumber.text = game.souls.toString()
     }
-
-
 
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null) return
@@ -141,6 +144,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
-        TODO("Not yet implemented")
+        // dont need
     }
 }
