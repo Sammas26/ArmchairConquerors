@@ -5,18 +5,19 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import com.saax.armchairconquerors.data.GameMan
 
 class UpgradeActivity : AppCompatActivity() {
+
+    private lateinit var upgradeLevelText: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_upgrades)
 
         val upgradeSoulsClick: Button = findViewById(R.id.upgradethatshit_button)
-        val upgradeLevelText: TextView = findViewById(R.id.upgrade_level)
-
-        val gamestate = GameState()
-
+        upgradeLevelText = findViewById(R.id.upgrade_level)
 
         upgradeSoulsClick.setOnClickListener {
             // When clicked change LEVEL
@@ -31,9 +32,18 @@ class UpgradeActivity : AppCompatActivity() {
                 GameMan.gamestate.soulsClickPower++
                 GameMan.gamestate.soulsClickLevel++
 
-                upgradeLevelText.text = "Level ${GameMan.gamestate.soulsClickLevel}"
+                updateUI()
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateUI()
+    }
+
+    private fun updateUI() {
+        upgradeLevelText.text = "Level ${GameMan.gamestate.soulsClickLevel}"
     }
 }
 
