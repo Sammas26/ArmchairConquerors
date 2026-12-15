@@ -4,6 +4,7 @@ import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -11,8 +12,16 @@ import androidx.appcompat.app.AppCompatActivity
 import com.saax.armchairconquerors.data.GameMan
 import com.saax.armchairconquerors.databinding.ActivityMainBinding
 import com.saax.armchairconquerors.databinding.ActivityUpgradesBinding
+import kotlin.math.sqrt
 
 class MainActivity : AppCompatActivity(), SensorEventListener {
+
+    private lateinit var sensorManager: SensorManager
+    private var accelerometer: Sensor? = null
+
+    private val skakeThreshold = 15
+
+
 
     private val mainViewModel: MainViewModel by viewModels()
 
@@ -23,6 +32,10 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
+        accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -110,11 +123,24 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         binding.totalsoulsNumber.text = game.souls.toString()
     }
 
-    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
-        TODO("Not yet implemented")
-    }
+
 
     override fun onSensorChanged(event: SensorEvent?) {
+        if (event == null) return
+
+        val x = event.values[0]
+        val y = event.values[1]
+        val z = event.values[2]
+
+        val acceleration = sqrt( x * x + y * y + z * z)
+
+        if (acceleration > skakeThreshold) {
+            mainViewModel.clickSouls()
+            updateUI()
+        }
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
         TODO("Not yet implemented")
     }
 }
