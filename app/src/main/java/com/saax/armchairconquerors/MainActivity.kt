@@ -21,7 +21,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private var accelerometer: Sensor? = null
 
     private val skakeThreshold = 18f
-    private val doubleSkakeThreshold = 24f
+    private val doubleSkakeThreshold = 28f
     private val skakeCooldown = 100L
     private var lastSkakeTime = 0L
 
@@ -51,6 +51,15 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         )
 
         addUpgrade(
+            name = "Shake Power",
+            description = "Increase Souls during shake",
+            getLevel = { game.soulsShakeLevel },
+            getCost = { game.soulsShakeCost },
+            onUpgrade = { mainViewModel.upgradeShakePower()}
+        )
+
+
+        addUpgrade(
             name = "Critical Chance",
             description = "Increase Critical hit Chance",
             getLevel = { game.critChanceLevel },
@@ -64,14 +73,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             getLevel = { game.critClickMulti },
             getCost = { game.critClickCost },
             onUpgrade = { mainViewModel.upgradeCritCMulti() }
-        )
-
-        addUpgrade(
-            name = "Shake Power",
-            description = "Increase Souls during shake",
-            getLevel = { game.soulsShakeLevel },
-            getCost = { game.soulsShakeCost },
-            onUpgrade = { mainViewModel.upgradeShakePower()}
         )
 
 
