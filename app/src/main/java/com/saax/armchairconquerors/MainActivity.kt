@@ -66,6 +66,14 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             onUpgrade = { mainViewModel.upgradeCritCMulti() }
         )
 
+        addUpgrade(
+            name = "Shake Power",
+            description = "Increase Souls during shake",
+            getLevel = { game.soulsShakeLevel },
+            getCost = { game.soulsShakeCost },
+            onUpgrade = { mainViewModel.upgradeShakePower()}
+        )
+
 
         //val clickForSouls: Button = findViewById(R.id.makesouls_button)
         //val upgradeactvity: Button = findViewById(R.id.upgrades_button)
