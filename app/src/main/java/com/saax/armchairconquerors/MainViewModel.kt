@@ -3,6 +3,7 @@ package com.saax.armchairconquerors
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.saax.armchairconquerors.data.GameMan
+import java.lang.Math.pow
 import kotlin.random.Random
 
 class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
@@ -39,11 +40,18 @@ class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
 
     }
 
+    fun costGrowth(cost: Int, exponent: Double, level: Int): Int {
+        var newCost: Int
+        newCost = (cost * pow(exponent, level.toDouble())).toInt()
+        return newCost
+    }
+
     fun upgradeReapPower() {
         if (game.souls >= game.soulsClickCost) {
             game.souls -= game.soulsClickCost
             game.soulsClickPower++
             game.soulsClickLevel++
+            game.soulsClickCost = costGrowth(game.soulsClickCost, 1.07, game.soulsClickLevel)
         }
     }
 
@@ -52,6 +60,7 @@ class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
             game.souls -= game.critChanceCost
             game.critChance++
             game.critChanceLevel++
+            game.critChanceCost = costGrowth(game.critChanceCost, 1.2, game.critChanceLevel)
         }
     }
 
@@ -60,6 +69,7 @@ class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
             game.souls -= game.critClickCost
             game.critClickMulti++
             game.critClickLevel++
+            game.critClickCost = costGrowth(game.critClickCost, 1.5, game.critClickLevel)
         }
     }
 
@@ -68,6 +78,7 @@ class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
             game.souls -= game.soulsShakeCost
             game.soulsShakePower++
             game.soulsShakeLevel++
+            game.soulsShakeCost = costGrowth(game.soulsShakeCost, 1.1, game.soulsShakeLevel)
         }
     }
 }
