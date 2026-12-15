@@ -29,12 +29,6 @@
             android:layout_height="wrap_content"
             android:text="@string/collect_souls_butt" />
 
-        <Button
-            android:id="@+id/upgrades_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Upgrades" />
-
     </LinearLayout>
 
     <ScrollView

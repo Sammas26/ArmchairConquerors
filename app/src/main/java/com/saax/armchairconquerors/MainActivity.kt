@@ -86,10 +86,12 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             updateUI()
         }
 
+        /*
         binding.upgradesButton.setOnClickListener {
             val intent = Intent(this, UpgradeActivity::class.java)
             startActivity(intent)
         }
+         */
     }
 
     private fun addUpgrade(
