@@ -1,33 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:gravity="center">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/totalsouls_label"
-
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/total_souls" />
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:orientation="vertical"
+        android:gravity="center">
 
-    <TextView
-        android:id="@+id/totalsouls_number"
+        <TextView
+            android:id="@+id/totalsouls_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/total_souls" />
+
+        <TextView
+            android:id="@+id/totalsouls_number"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/makesouls_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/collect_souls_butt" />
+
+        <Button
+            android:id="@+id/upgrades_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Upgrades" />
+
+    </LinearLayout>
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <Button
-        android:id="@+id/makesouls_button"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/collect_souls_butt" />
+        <LinearLayout
+            android:id="@+id/upgradeArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
 
-    <Button
-        android:id="@+id/upgrades_button"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Upgrades" />
-
+    </ScrollView>
 
 </LinearLayout>
