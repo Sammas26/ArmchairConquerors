@@ -10,9 +10,15 @@ import android.os.SystemClock
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.State
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.saax.armchairconquerors.data.GameMan
 import com.saax.armchairconquerors.databinding.ActivityMainBinding
 import com.saax.armchairconquerors.databinding.ActivityUpgradesBinding
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.sqrt
 
 class MainActivity : AppCompatActivity(), SensorEventListener {
@@ -42,6 +48,8 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        gameLoop()
+
         addUpgrade(
             name = "REAP Power",
             description = "+1 Souls per tap",
@@ -58,7 +66,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             onUpgrade = { mainViewModel.upgradeShakePower()}
         )
 
-
         addUpgrade(
             name = "Critical Chance",
             description = "Increase Critical hit Chance",
@@ -73,6 +80,14 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             getLevel = { game.critClickMulti },
             getCost = { game.critClickCost },
             onUpgrade = { mainViewModel.upgradeCritCMulti() }
+        )
+
+        addUpgrade(
+            name = "The Rats",
+            description = "They will generate +Souls/s",
+            getLevel = { game.workerRatAmount },
+            getCost = { game.workerRatCost },
+            onUpgrade = { mainViewModel.buyRat() }
         )
 
 
@@ -93,6 +108,20 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             startActivity(intent)
         }
          */
+    }
+
+    private fun gameLoop() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    delay(1000)
+
+                    mainViewModel.genRatSouls()
+
+                    updateUI()
+                }
+            }
+        }
     }
 
     private fun addUpgrade(
@@ -173,4 +202,5 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
         // dont need
     }
+
 }

@@ -25,4 +25,9 @@ data class GameState(
     var soulsShakePower: Int = 1,
     var soulsShakeLevel: Int = 1,
     var soulsShakeCost: Int = 150,
+
+    // Rat Worker
+    var workerRatPower: Int = 1,
+    var workerRatAmount: Int = 0,
+    var workerRatCost: Int = 10,
 )

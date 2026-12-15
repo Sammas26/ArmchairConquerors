@@ -40,6 +40,11 @@ class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
 
     }
 
+    fun genRatSouls() {
+        game.souls += game.workerRatAmount * game.workerRatPower
+        game.totalsoulscollected += game.workerRatAmount * game.workerRatPower
+    }
+
     fun costGrowth(cost: Int, exponent: Double, level: Int): Int {
         var newCost: Int
         newCost = (cost * pow(exponent, level.toDouble())).toInt()
@@ -79,6 +84,14 @@ class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
             game.soulsShakePower++
             game.soulsShakeLevel++
             game.soulsShakeCost = costGrowth(game.soulsShakeCost, 1.1, game.soulsShakeLevel)
+        }
+    }
+
+    fun buyRat() {
+        if (game.souls >= game.workerRatCost) {
+            game.souls -= game.workerRatCost
+            game.workerRatAmount++
+            game.workerRatCost = costGrowth(game.workerRatCost, 1.1, game.workerRatAmount)
         }
     }
 }
