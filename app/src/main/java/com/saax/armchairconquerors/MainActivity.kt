@@ -20,8 +20,9 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var sensorManager: SensorManager
     private var accelerometer: Sensor? = null
 
-    private val skakeThreshold = 15f
-    private val skakeCooldown = 100L
+    private val skakeThreshold = 18f
+    private val doubleSkakeThreshold = 24f
+    private val skakeCooldown = 75L
     private var lastSkakeTime = 0L
 
     private val mainViewModel: MainViewModel by viewModels()
@@ -145,12 +146,14 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         // cTime - Lasttimeskake >= Sakecooldown
 
 
-        if (acceleration > skakeThreshold) {
-            if (cTime - lastSkakeTime >= skakeCooldown) {
-
+        if (cTime - lastSkakeTime >= skakeCooldown) {
+            if (acceleration >= doubleSkakeThreshold) {
+                mainViewModel.shakeDoubler()
                 lastSkakeTime = cTime
-
-                mainViewModel.clickSouls()
+                updateUI()
+            } else if (acceleration >= skakeThreshold) {
+                mainViewModel.shakeSouls()
+                lastSkakeTime = cTime
                 updateUI()
             }
         }

@@ -20,6 +20,18 @@ class MainViewModel(private val savedState: SavedStateHandle) : ViewModel() {
         game.totalsoulscollected += eSouls
     }
 
+    fun shakeSouls() {
+
+        game.souls += game.soulsShakePower
+        game.totalsoulscollected += game.soulsShakePower
+    }
+
+    fun shakeDoubler() {
+
+        game.souls += game.soulsShakePower * 2
+        game.totalsoulscollected += game.soulsShakePower * 2
+    }
+
     fun critChance(): Boolean {
         val roll = Random.nextInt(1, 101)
 

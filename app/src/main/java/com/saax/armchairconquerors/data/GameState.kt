@@ -14,11 +14,15 @@ data class GameState(
     //Critical Click
     var critClickMulti: Int = 1,
     var critClickLevel: Int = 1,
-    var critClickCost: Int = 10,
+    var critClickCost: Int = 100,
 
     // Critical Chance
     var critChance: Int = 1,
     var critChanceLevel: Int = 1,
-    var critChanceCost: Int = 1,
+    var critChanceCost: Int = 1000,
 
+    // Shake
+    var soulsShakePower: Int = 1,
+    var soulsShakeLevel: Int = 1,
+    var soulsShakeCost: Int = 150,
 )
