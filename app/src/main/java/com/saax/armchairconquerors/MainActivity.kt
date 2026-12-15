@@ -1,65 +1,120 @@
 package com.saax.armchairconquerors
 
 import android.content.Intent
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
 import android.os.Bundle
-import android.widget.Button
-import android.widget.TextView
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.saax.armchairconquerors.ui.theme.MAFfinalTheme
+import androidx.appcompat.app.AppCompatActivity
+import com.saax.armchairconquerors.data.GameMan
+import com.saax.armchairconquerors.databinding.ActivityMainBinding
+import com.saax.armchairconquerors.databinding.ActivityUpgradesBinding
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity(), SensorEventListener {
 
     private val mainViewModel: MainViewModel by viewModels()
+
+    private val game = GameMan.gamestate
+
+    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        addUpgrade(
+            name = "REAP Power",
+            description = "+1 Souls per tap",
+            getLevel = { game.soulsClickLevel },
+            getCost = { game.soulsClickCost },
+            onUpgrade = { mainViewModel.upgradeReapPower() }
+        )
+
+        addUpgrade(
+            name = "Critical Chance",
+            description = "Increase Critical hit Chance",
+            getLevel = { game.critChanceLevel },
+            getCost = { game.critChanceCost },
+            onUpgrade = { mainViewModel.upgradeCritChance() }
+        )
+
+        addUpgrade(
+            name = "Critical Multi",
+            description = "Increase Critical hit Multi",
+            getLevel = { game.critClickMulti },
+            getCost = { game.critClickCost },
+            onUpgrade = { mainViewModel.upgradeCritCMulti() }
+        )
 
 
-
-        val clickForSouls: Button = findViewById(R.id.makesouls_button)
-
-        val upgradeactvity: Button = findViewById(R.id.upgrades_button)
-
-        val totalSouls: TextView = findViewById(R.id.totalsouls_number)
+        //val clickForSouls: Button = findViewById(R.id.makesouls_button)
+        //val upgradeactvity: Button = findViewById(R.id.upgrades_button)
+        //totalSouls = findViewById(R.id.totalsouls_number)
 
         // Below code updates the total souls value on the screen.
-        clickForSouls.setOnClickListener {
 
+        binding.makesoulsButton.setOnClickListener {
             mainViewModel.clickSouls()
-
-            //totalSouls.text = GameMan.gamestate.souls.toString()
-
+            updateUI()
         }
 
-        upgradeactvity.setOnClickListener {
-
+        binding.upgradesButton.setOnClickListener {
             val intent = Intent(this, UpgradeActivity::class.java)
-
             startActivity(intent)
+        }
+    }
 
+    private fun addUpgrade(
+        name: String,
+        description: String,
+        getLevel: () -> Int,
+        getCost: () -> Int,
+        onUpgrade: () -> Unit
+    ) {
+        val upgradeBinding = ActivityUpgradesBinding.inflate(
+            layoutInflater,
+            binding.upgradeArea,
+            false
+        )
+
+        upgradeBinding.upgradeName.text = name
+        upgradeBinding.upgradeDescription.text = description
+
+        upgradeBinding.upgradeLevel.text = "Level ${getLevel()}"
+        upgradeBinding.upgradethatshitButton.text = "Upgrade (${getCost()})"
+
+        upgradeBinding.upgradethatshitButton.setOnClickListener {
+
+            onUpgrade()
+
+            upgradeBinding.upgradeLevel.text = "Level ${getLevel()}"
+            upgradeBinding.upgradethatshitButton.text = "Upgrade (${getCost()})"
+
+            updateUI()
         }
 
+        binding.upgradeArea.addView(upgradeBinding.root)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateUI()
+    }
+
+    private fun updateUI() {
+        binding.totalsoulsNumber.text = game.souls.toString()
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
+        TODO("Not yet implemented")
+    }
+
+    override fun onSensorChanged(event: SensorEvent?) {
+        TODO("Not yet implemented")
     }
 }
-
-
-
-
-
-
-
-
-
-
