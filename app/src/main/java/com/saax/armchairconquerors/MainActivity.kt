@@ -6,6 +6,7 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -20,6 +21,8 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private var accelerometer: Sensor? = null
 
     private val skakeThreshold = 15f
+    private val skakeCooldown = 100L
+    private var lastSkakeTime = 0L
 
     private val mainViewModel: MainViewModel by viewModels()
 
@@ -137,9 +140,19 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
         val acceleration = sqrt( x * x + y * y + z * z)
 
+        val cTime = SystemClock.elapsedRealtime()
+
+        // cTime - Lasttimeskake >= Sakecooldown
+
+
         if (acceleration > skakeThreshold) {
-            mainViewModel.clickSouls()
-            updateUI()
+            if (cTime - lastSkakeTime >= skakeCooldown) {
+
+                lastSkakeTime = cTime
+
+                mainViewModel.clickSouls()
+                updateUI()
+            }
         }
     }
 
