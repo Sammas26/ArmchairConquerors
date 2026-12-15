@@ -14,20 +14,36 @@
 
         <TextView
             android:id="@+id/totalsouls_label"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/total_souls" />
+            android:text="@string/total_souls"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/purple_200"
+            android:textAllCaps="true"
+            android:letterSpacing="0.15"/>
 
         <TextView
             android:id="@+id/totalsouls_number"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:textColor="#733B73"
+            android:shadowColor="@color/purple_200"
+            android:shadowRadius="8"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:letterSpacing="0.05"/>
 
         <Button
             android:id="@+id/makesouls_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/collect_souls_butt" />
+            android:text="@string/collect_souls_butt"
+            android:letterSpacing="0.1"
+            android:elevation="6dp"
+            android:textColor="@color/black"/>
 
     </LinearLayout>
 
