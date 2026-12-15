@@ -22,7 +22,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
     private val skakeThreshold = 18f
     private val doubleSkakeThreshold = 24f
-    private val skakeCooldown = 75L
+    private val skakeCooldown = 100L
     private var lastSkakeTime = 0L
 
     private val mainViewModel: MainViewModel by viewModels()
